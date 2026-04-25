@@ -43,6 +43,7 @@ public class ImGui {
         final String fullLibName = resolveFullLibName();
 
         if (libPath != null) {
+            System.out.println();
             System.load(Paths.get(libPath).resolve(fullLibName).toAbsolutePath().toString());
         } else {
             try {
@@ -52,7 +53,7 @@ public class ImGui {
                 if (extractedLibAbsPath != null) {
                     System.load(extractedLibAbsPath);
                 } else {
-                    throw e;
+                    System.out.println(e.toString());
                 }
             }
         }

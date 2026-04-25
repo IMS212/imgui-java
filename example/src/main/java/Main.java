@@ -2,8 +2,6 @@ import imgui.ImFontConfig;
 import imgui.ImFontGlyphRangesBuilder;
 import imgui.ImGui;
 import imgui.ImGuiIO;
-import imgui.app.Application;
-import imgui.app.Configuration;
 import imgui.flag.ImGuiConfigFlags;
 import imgui.flag.ImGuiInputTextFlags;
 import imgui.flag.ImGuiWindowFlags;
@@ -14,26 +12,25 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-public class Main extends Application {
+public class Main extends VulkanApplication {
     private final ImString str = new ImString(5);
     private final float[] flt = new float[1];
     private int count = 0;
 
     @Override
-    protected void configure(final Configuration config) {
+    protected void configure(final VulkanApplication.Configuration config) {
         config.setTitle("Example Application");
     }
 
     @Override
-    protected void initImGui(final Configuration config) {
+    protected void initImGui(final VulkanApplication.Configuration config) {
         super.initImGui(config);
 
         final ImGuiIO io = ImGui.getIO();
         io.setIniFilename(null);                                // We don't want to save .ini file
         io.addConfigFlags(ImGuiConfigFlags.NavEnableKeyboard);  // Enable Keyboard Controls
         io.addConfigFlags(ImGuiConfigFlags.DockingEnable);      // Enable Docking
-        io.addConfigFlags(ImGuiConfigFlags.ViewportsEnable);    // Enable Multi-Viewport / Platform Windows
-        io.setConfigViewportsNoTaskBarIcon(true);
+        io.addConfigFlags(ImGuiConfigFlags.ViewportsEnable);      // Enable Docking
 
         initFonts(io);
     }
@@ -68,7 +65,6 @@ public class Main extends Application {
         io.getFonts().addFontFromMemoryTTF(loadFromResources("NotoSansCJKjp-Medium.otf"), 14, fontConfig, glyphRanges); // japanese glyphs
         io.getFonts().addFontFromMemoryTTF(loadFromResources("fa-regular-400.ttf"), 14, fontConfig, glyphRanges); // font awesome
         io.getFonts().addFontFromMemoryTTF(loadFromResources("fa-solid-900.ttf"), 14, fontConfig, glyphRanges); // font awesome
-        io.getFonts().build();
 
         fontConfig.destroy();
     }
@@ -102,6 +98,7 @@ public class Main extends Application {
             Extra.show(this);
         }
         ImGui.end();
+
     }
 
     private static byte[] loadFromResources(String name) {

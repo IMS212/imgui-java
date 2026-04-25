@@ -25,7 +25,6 @@ logs/
 *.tar.gz
 *.rar
 *.gpg
-!vendor/*.tar.gz
 
 # Gradle
 .gradletasknamecache

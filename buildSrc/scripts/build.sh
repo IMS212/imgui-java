@@ -14,16 +14,6 @@ fi
 VTYPE=$1
 echo "Vendor type set to '$VTYPE'"
 
-# Make the vendor FreeType script executable and run it
-echo "Making vendor FreeType script executable and running it..."
-chmod +x buildSrc/scripts/vendor_freetype.sh
-buildSrc/scripts/vendor_freetype.sh "$VTYPE"
-if [ $? -ne 0 ]; then
-    echo "Vendor FreeType script failed"
-    exit 1
-fi
-echo "Vendor FreeType script completed successfully"
-
 # Create the destination directory for imgui libraries
 echo "Creating destination directory for imgui libraries..."
 mkdir -p /tmp/imgui/dst

@@ -1,5 +1,4 @@
 import imgui.ImGui;
-import imgui.app.Application;
 import imgui.type.ImBoolean;
 
 public class Extra {
@@ -18,7 +17,7 @@ public class Extra {
 
     private static final Graph GRAPH = new Graph();
 
-    public static void show(final Application app) {
+    public static void show(final VulkanApplication app) {
         ImGui.colorEdit3("Background Color", app.getColorBg().data);
         ImGui.checkbox("Show Demo Window", SHOW_DEMO_WINDOW);
         ImGui.checkbox("Show ImNodes Demo Window", SHOW_IMNODES_DEMO_WINDOW);

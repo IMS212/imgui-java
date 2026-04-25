@@ -218,6 +218,20 @@ public final class ImDrawData extends ImGuiStruct {
         nGetDisplayPos(dst);
     }
 
+    /**
+     * Upper-left position of the viewport to render (== upper-left of the orthogonal projection matrix to use)
+     */
+    public void setDisplayPos(final ImVec2 value) {
+        nSetDisplayPos(value.x, value.y);
+    }
+
+    /**
+     * Upper-left position of the viewport to render (== upper-left of the orthogonal projection matrix to use)
+     */
+    public void setDisplayPos(final float valueX, final float valueY) {
+        nSetDisplayPos(valueX, valueY);
+    }
+
     private native void nGetDisplayPos(ImVec2 dst); /*
         Jni::ImVec2Cpy(env, THIS->DisplayPos, dst);
     */
@@ -228,6 +242,11 @@ public final class ImDrawData extends ImGuiStruct {
 
     private native float nGetDisplayPosY(); /*
         return THIS->DisplayPos.y;
+    */
+
+    private native void nSetDisplayPos(float valueX, float valueY); /*MANUAL
+        ImVec2 value = ImVec2(valueX, valueY);
+        THIS->DisplayPos = value;
     */
 
     /**
@@ -264,6 +283,22 @@ public final class ImDrawData extends ImGuiStruct {
         nGetDisplaySize(dst);
     }
 
+    /**
+     * Size of the viewport to render (== io.DisplaySize for the main viewport)
+     * (DisplayPos + DisplaySize == lower-right of the orthogonal projection matrix to use)
+     */
+    public void setDisplaySize(final ImVec2 value) {
+        nSetDisplaySize(value.x, value.y);
+    }
+
+    /**
+     * Size of the viewport to render (== io.DisplaySize for the main viewport)
+     * (DisplayPos + DisplaySize == lower-right of the orthogonal projection matrix to use)
+     */
+    public void setDisplaySize(final float valueX, final float valueY) {
+        nSetDisplaySize(valueX, valueY);
+    }
+
     private native void nGetDisplaySize(ImVec2 dst); /*
         Jni::ImVec2Cpy(env, THIS->DisplaySize, dst);
     */
@@ -274,6 +309,11 @@ public final class ImDrawData extends ImGuiStruct {
 
     private native float nGetDisplaySizeY(); /*
         return THIS->DisplaySize.y;
+    */
+
+    private native void nSetDisplaySize(float valueX, float valueY); /*MANUAL
+        ImVec2 value = ImVec2(valueX, valueY);
+        THIS->DisplaySize = value;
     */
 
     /**

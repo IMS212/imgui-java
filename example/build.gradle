@@ -10,17 +10,21 @@ java {
 
 application {
     mainClass = 'Main'
-    try {
-        if (libPath) {
-            applicationDefaultJvmArgs = ["-Dimgui.library.path=$libPath"]
-        }
-    } catch (ignored) {
-        // ignore
-    }
+    def nativeLibPath = providers.gradleProperty('libPath')
+        .orElse(layout.projectDirectory.dir('../imgui-binding/build/libsNative/windows64').asFile.absolutePath)
+    applicationDefaultJvmArgs = ["-Dimgui.library.path=${nativeLibPath.get()}"]
 }
 
 dependencies {
-    implementation project(':imgui-app')
+    implementation platform("org.lwjgl:lwjgl-bom:$lwjglVersion")
+    implementation 'org.lwjgl:lwjgl'
+    implementation 'org.lwjgl:lwjgl-glfw'
+    implementation 'org.lwjgl:lwjgl-vulkan'
+    runtimeOnly 'org.lwjgl:lwjgl::natives-windows'
+    runtimeOnly 'org.lwjgl:lwjgl-glfw::natives-windows'
+
+    implementation project(':imgui-binding')
+    implementation project(':imgui-lwjgl3')
 }
 
 run {

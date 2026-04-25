@@ -1,7 +1,6 @@
 plugins {
     id 'java-library'
     id 'com.gradleup.shadow' version '9.4.1'
-    id 'checkstyle'
     id 'maven-publish'
     id 'signing'
 }
@@ -13,7 +12,7 @@ java {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release.set(8)
+    options.release.set(17)
 }
 
 dependencies {
@@ -22,6 +21,7 @@ dependencies {
     api 'org.lwjgl:lwjgl'
     api 'org.lwjgl:lwjgl-glfw'
     api 'org.lwjgl:lwjgl-opengl'
+    api 'org.lwjgl:lwjgl-vulkan'
 
     ['natives-linux', 'natives-windows', 'natives-macos', 'natives-macos-arm64'].each {
         api "org.lwjgl:lwjgl::$it"
